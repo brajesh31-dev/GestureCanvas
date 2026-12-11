@@ -21,17 +21,19 @@ def verify(browser, url, sha, width, height):
     page = context.new_page()
     requests, errors, unexpected, failures = [], [], [], []
     origin = urlsplit(url)
-    def route_request(route):
-        dest = urlsplit(route.request.url)
+    def allowed_request(request_url):
+        dest = urlsplit(request_url)
         path = dest.path.removeprefix(origin.path)
         allowed = (dest.scheme,dest.netloc)==(origin.scheme,origin.netloc) and dest.path.startswith(origin.path) and (path in ALLOWLIST or path=="")
-        requests.append(route.request.url)
-        if allowed:
+        return allowed
+    def route_request(route):
+        if allowed_request(route.request.url):
             route.continue_()
         else:
             unexpected.append(route.request.url)
             route.abort()
     page.route("**/*",route_request)
+    page.on("request",lambda req:requests.append(req.url))
     page.on("pageerror", lambda error:errors.append(str(error)))
     page.on("response", lambda response:failures.append((response.status,response.url)) if response.status>=400 else None)
     page.add_init_script("""window.cameraCalls=0;
@@ -44,13 +46,13 @@ def verify(browser, url, sha, width, height):
     assert page.title()=="GestureCanvas — Camera-Free Drawing Studio"
     assert page.locator("video, #start, #stop, #model, input[type=file]").count()==0
     expect(page.locator("#status")).to_have_text("Ready. Camera-free demo.")
-    metadata = context.request.get(url+"build-info.json")
+    metadata = context.request.get(url+"build-info.json",max_redirects=0)
     assert metadata.ok
     info = metadata.json()
     assert info == {"commit":sha,"scope":"camera-free"}, info
     for asset in ["studio.css","studio.js","assets/logo.svg","sitemap.xml","robots.txt"]:
-        assert context.request.get(url+asset).ok, asset
-    assert "CameraSession" not in context.request.get(url+"studio.js").text()
+        assert context.request.get(url+asset,max_redirects=0).ok, asset
+    assert "CameraSession" not in context.request.get(url+"studio.js",max_redirects=0).text()
     art=page.locator("#art")
     art.scroll_into_view_if_needed()
     b=art.bounding_box()
@@ -96,6 +98,7 @@ def verify(browser, url, sha, width, height):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.evaluate("window.cameraCalls")==0
     assert not unexpected, unexpected
+    assert all(allowed_request(req) for req in requests), requests
     assert not failures, failures
     assert not errors, errors
     context.close()
