@@ -45,3 +45,15 @@ class RasterTests(unittest.TestCase):
             self.assertEqual(image[0,0].tolist(),[0,0,0,0])
             with self.assertRaises(FileExistsError):
                 r.export_png(c,101,101,p)
+
+    def test_desktop_dashboard(self):
+        from gesturecanvas.desktop import DesktopControls, render_dashboard, fit_viewport
+        from gesturecanvas.canvas import DrawingController
+        from gesturecanvas.diagnostics import FrameMetrics
+        frame = np.full((480,640,3),100,dtype=np.uint8)
+        controls = DesktopControls(DrawingController(Canvas()))
+        board = render_dashboard(frame,controls,(),(),FrameMetrics())
+        self.assertEqual(board.shape,(720,1120,3))
+        x,y,w,h=fit_viewport(640,480)
+        self.assertTrue(np.all(board[y:y+h,x:x+w] == 100))
+        self.assertTrue(np.all(frame == 100))
