@@ -72,3 +72,15 @@ class DesktopTests(unittest.TestCase):
             self.assertLessEqual(abs(fw/fh-w/h),max(1,w/h)*.01)
         with self.assertRaises(ValueError):
             fit_viewport(0,1)
+
+    def test_clear_key_repeat_does_not_confirm(self):
+        from gesturecanvas.geometry import Point
+        from gesturecanvas.canvas import Brush
+        c = self.drawing.canvas
+        c.begin(Point(.5,.5),Brush())
+        c.end()
+        self.ui.apply(keyboard_action(ord("c")))
+        self.ui.apply(keyboard_action(ord("c")))
+        self.assertEqual(len(c.done),1)
+        self.ui.apply(keyboard_action(13))
+        self.assertEqual(len(c.done),0)
