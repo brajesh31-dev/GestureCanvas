@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Checkout v7 merged after all four PR checks passed; all five workflows updated without application source changes. Unverified runtime major updates remain deferred.
+- Repository homepage now points to the verified live camera-free Pages demo.
+
 - Existing camera-free Pages demo verified live on 0fbada708362f2c078463bdaaa4ac2b14ffcef7b ([deployment 48806201581](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48806201581)); About and 16 topics applied.
 - Proposed camera-free preview notes and explicit source-archive release gate documented; no tag or release created.
 - Dependency review retained current runtime constraints and closed the incompatible NumPy minimum proposal without discarding its branch work.
