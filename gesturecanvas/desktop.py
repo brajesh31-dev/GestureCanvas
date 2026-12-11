@@ -48,7 +48,8 @@ def keyboard_action(key):
         return f"color:{key - ord('1')}"
     return {27:"quit", ord("q"):"quit", ord("d"):"draw", ord("e"):"erase",
             ord("+"):"larger", ord("="):"larger", ord("-"):"smaller",
-            ord("z"):"undo", ord("y"):"redo", ord("c"):"clear",
+            ord("z"):"undo", ord("y"):"redo", ord("c"):"request_clear",
+            13:"confirm_clear",
             ord("s"):"save", ord("r"):"reset", ord("v"):"view",
             ord("l"):"overlay"}.get(key)
 
@@ -66,7 +67,7 @@ class DesktopControls:
         if action is None:
             return None
         d, c = self.drawing, self.drawing.canvas
-        if action != "clear" and self.confirm_clear:
+        if action not in ("clear", "request_clear", "confirm_clear") and self.confirm_clear:
             self.confirm_clear = False
             self.notice = "Clear cancelled"
         if action == "draw":
@@ -89,15 +90,17 @@ class DesktopControls:
         elif action in ("undo", "redo"):
             d.interrupt()
             (c.undo if action == "undo" else c.redo)()
-        elif action == "clear":
+        elif action in ("clear", "request_clear", "confirm_clear"):
+            if action == "confirm_clear" and not self.confirm_clear:
+                return None
             d.set_enabled(False)
-            if self.confirm_clear:
+            if self.confirm_clear and action != "request_clear":
                 c.clear()
                 self.confirm_clear = False
                 self.notice = "Canvas and history cleared"
             else:
                 self.confirm_clear = True
-                self.notice = "Press Clear again to confirm"
+                self.notice = "Confirm Clear or press Enter"
         elif action in ("save", "reset", "quit"):
             d.interrupt()
             return action
