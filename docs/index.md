@@ -32,6 +32,7 @@
 - [Pages deployment](PAGES_DEPLOYMENT.md)
 - [Dependabot review](DEPENDENCY_REVIEW.md)
 - [Changelog](../CHANGELOG.md)
+- [MIT License — camera-free demo only](../pages/LICENSE)
 - [Release process](RELEASE_PROCESS.md)
 - [Draft preview release notes](RELEASE_NOTES.md)
 - [Release scope and automatic archives](RELEASE_SCOPE.md)
