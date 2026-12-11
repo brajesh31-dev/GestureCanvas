@@ -8,7 +8,7 @@ export class CameraSession {
     cancelAnimationFrame(this.raf);this.raf=0;
     this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;
     this.video.pause();this.video.srcObject=null;
-    try{this.detector?.close();}finally{this.detector=null;}
+    try{this.detector?.close();}catch{/* Release camera even if detector cleanup fails. */}finally{this.detector=null;}
     this.onSample(null);
   }
   async start(file){
@@ -47,7 +47,7 @@ export class CameraSession {
               if(!Number.isFinite(ratio)||scale<1e-9||![point.x,point.y].every(v=>Number.isFinite(v)&&v>=0&&v<=1)){
                 raw=false;since=null;this.onSample(null);
               }else{
-                raw=ratio<=(raw?.40:.28);
+                raw = ratio <= (raw ? .40 : .28);
                 if(!raw)since=null;else if(since===null)since=now;
                 this.onSample({point,rawPinch:raw,pinching:raw&&now-since>=90});
               }
