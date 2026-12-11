@@ -1,7 +1,7 @@
 """Local camera preview. Run with --camera to explicitly select a device."""
 import argparse
 from pathlib import Path
-from dataclasses import replace
+from collections import deque
 from datetime import datetime, timezone
 from time import perf_counter_ns
 
@@ -11,8 +11,9 @@ from .stabilization import HandStabilizer
 from .diagnostics import FrameMetrics
 from .overlay import render_tracking
 from .gestures import GestureConfig, GestureEngine
-from .canvas import Canvas, DrawingController, PALETTE
+from .canvas import Canvas, DrawingController
 from .raster import CanvasRenderer
+from .desktop import DesktopControls, hit_test, keyboard_action, render_dashboard
 
 
 def parser():
@@ -48,11 +49,19 @@ def run(args):
     canvas = Canvas()
     drawing = DrawingController(canvas)
     renderer = CanvasRenderer()
-    notice = ""
+    controls = DesktopControls(drawing)
+    clicks = deque(maxlen=16)
     name = "GestureCanvas | Local drawing studio"
     try:
         with Tracker(tracking_config) as tracker, Camera(camera_config) as camera:
             cv2.namedWindow(name, cv2.WINDOW_NORMAL)
+            cv2.resizeWindow(name, 1120, 720)
+            def mouse(event, x, y, flags, userdata):
+                if event == cv2.EVENT_LBUTTONDOWN:
+                    action = hit_test(x, y)
+                    if action is not None:
+                        clicks.append(action)
+            cv2.setMouseCallback(name, mouse)
             while True:
                 frame = camera.read()
                 if not args.no_mirror:
@@ -66,47 +75,37 @@ def run(args):
                 gesture_states = gestures.update(hands, timestamp, aspect=width / height)
                 metrics.record(timestamp, (perf_counter_ns() - started) / 1_000_000)
                 drawing.update(gesture_states)
+                if controls.artwork_only:
+                    frame[:] = (28, 28, 28)
                 renderer.composite(frame, canvas)
-                render_tracking(frame, hands, metrics, gestures=gesture_states)
-                brush = drawing.brush
-                label = f'{drawing.status} | {"Eraser" if brush.erase else "Brush"} {brush.size}px | {len(canvas.done)} strokes'
-                cv2.putText(frame, label, (10, 48), cv2.FONT_HERSHEY_SIMPLEX, .55, (255,255,255), 1, cv2.LINE_AA)
-                cv2.putText(frame, 'D draw | 1-7 colors | E erase | +/- size | Z/Y undo/redo | C clear | S save', (10, max(18,height-30)), cv2.FONT_HERSHEY_SIMPLEX, .43, (255,255,255), 1, cv2.LINE_AA)
-                if notice:
-                    cv2.putText(frame, notice, (10,max(18,height-8)), cv2.FONT_HERSHEY_SIMPLEX, .45, (0,255,255), 1, cv2.LINE_AA)
-                cv2.imshow(name, frame)
+                if controls.show_landmarks:
+                    render_tracking(frame, hands, metrics, gestures=gesture_states)
+                cv2.imshow(name, render_dashboard(frame, controls, hands, gesture_states, metrics))
                 key = cv2.waitKey(1) & 0xff
-                if key in (27, ord("q")) or cv2.getWindowProperty(name, cv2.WND_PROP_VISIBLE) < 1:
+                if cv2.getWindowProperty(name, cv2.WND_PROP_VISIBLE) < 1:
                     break
-                if key == ord("r"):
-                    stabilizer.reset()
-                    gestures.reset()
-                    drawing.interrupt()
-                elif key == ord('d'):
-                    drawing.set_enabled(not drawing.enabled)
-                elif ord('1') <= key <= ord('7'):
-                    drawing.set_brush(replace(drawing.brush, rgb=PALETTE[key-ord('1')], erase=False))
-                elif key == ord('e'):
-                    drawing.set_brush(replace(drawing.brush, erase=not drawing.brush.erase))
-                elif key in (ord('+'), ord('='), ord('-')):
-                    delta = -2 if key == ord('-') else 2
-                    drawing.set_brush(replace(drawing.brush, size=max(1,min(64,drawing.brush.size+delta))))
-                elif key in (ord('z'),ord('y'),ord('c'),ord('s')):
-                    drawing.interrupt()
-                    if key == ord('z'):
-                        canvas.undo()
-                    elif key == ord('y'):
-                        canvas.redo()
-                    elif key == ord('c'):
-                        canvas.clear()
-                        notice = 'Canvas and history cleared'
-                    else:
+                actions = list(clicks)
+                clicks.clear()
+                actions.append(keyboard_action(key))
+                quitting = False
+                for action in actions:
+                    effect = controls.apply(action)
+                    if effect == "quit":
+                        quitting = True
+                        break
+                    if effect == "reset":
+                        stabilizer.reset()
+                        gestures.reset()
+                        controls.notice = "Tracking reset"
+                    elif effect == "save":
                         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
                         try:
                             path = renderer.export_png(canvas,width,height,args.export_dir / f'gesturecanvas-{stamp}.png')
-                            notice = f'Saved {path.name}'
+                            controls.notice = f'Saved {path.name}'
                         except (OSError,RuntimeError,ValueError) as error:
-                            notice = f'Export failed: {error}'
+                            controls.notice = f'Export failed: {error}'
+                if quitting:
+                    break
     finally:
         cv2.destroyAllWindows()
 
