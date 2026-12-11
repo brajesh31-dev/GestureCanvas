@@ -6,7 +6,7 @@ Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-fi
 
 ## Development status
 
-The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio includes continuous strokes, palette, eraser, undo/redo and transparent PNG export, with a graphical desktop dashboard and shared mouse/keyboard controls. Actual webcam/model inference, live drawing usability, browser showcase and deployment remain unverified.
+The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio includes continuous strokes, palette, eraser, undo/redo and transparent PNG export, with a graphical desktop dashboard and shared mouse/keyboard controls. Actual webcam/model inference, live drawing usability, browser inference and deployment remain unverified.
 
 ## Local model setup
 
@@ -23,6 +23,10 @@ Use 1–7 for colors, E for eraser, +/- for size, Z/Y for undo/redo, C then Ente
 ## Desktop interface
 
 The dashboard includes a clickable toolbar, palette, brush sizing, tracking status, camera/artwork display modes (V) and landmark visibility (L). Artwork mode hides the camera background but does not stop local inference. See [DESKTOP_UI.md](docs/DESKTOP_UI.md).
+
+## Browser studio
+
+Serve the repository with `python -m http.server 8000` and open http://localhost:8000/web/. The browser studio supports pointer, keyboard and simulated pinch drawing without a camera. Optional one-hand camera inference requires a separately installed local MediaPipe runtime and model. See [WEB_STUDIO.md](docs/WEB_STUDIO.md).
 
 ## Privacy
 
