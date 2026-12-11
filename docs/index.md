@@ -1,0 +1,32 @@
+# GestureCanvas documentation
+
+## Start here
+
+- [Installation](INSTALLATION.md)
+- [Configuration](CONFIGURATION.md)
+- [Architecture](ARCHITECTURE.md)
+- [Internal API](API_REFERENCE.md)
+- [Troubleshooting](TROUBLESHOOTING.md)
+
+## Interaction
+
+- [Local model setup](MODEL_SETUP.md)
+- [Tracking engine](TRACKING_ENGINE.md)
+- [Gesture engine](GESTURE_ENGINE.md)
+- [Drawing studio](DRAWING_STUDIO.md)
+- [Desktop dashboard](DESKTOP_UI.md)
+- [Browser studio](WEB_STUDIO.md)
+
+## Verification and governance
+
+- [Performance](PERFORMANCE.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Testing](TESTING.md)
+- [Privacy](PRIVACY.md)
+- [Source review](SOURCE_REVIEW.md)
+- [Contribution guide](../CONTRIBUTING.md)
+- [Security policy](../SECURITY.md)
+- [Changelog](../CHANGELOG.md)
+- [Release process](RELEASE_PROCESS.md)
+- [Roadmap](../ROADMAP.md)
+- [Project README](../README.md)
