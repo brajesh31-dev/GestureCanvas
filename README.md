@@ -97,7 +97,7 @@ Phase 10 passed all four jobs on [run 48791109932](https://github.com/brajesh31-
 - Headless OpenCV: raster output, export, dashboard, incremental pixel equivalence and synthetic benchmark.
 - Chromium at 1440×900 and 390×844: mouse, emulated touch, keyboard, simulated pinch, focus, status, reduced motion, history, PNG export and mock camera lifecycle.
 - Local documentation links: path validation, not a live external-link crawl.
-- Pages: the seven-file camera-free artifact passed local and live project-subpath desktop/mobile Chromium checks on the deployed SHA. Re-run Pages for exact-SHA verification of a later candidate.
+- Pages: the camera-free artifact passed local and live project-subpath desktop/mobile Chromium checks on the deployed SHA. Re-run Pages for exact-SHA verification of a later candidate.
 
 Run the commands in [testing](docs/TESTING.md). No physical camera, model/runtime downloads, actual mobile hardware, screen reader, other browser engines or real-world tracking accuracy were established by the automated suite.
 
@@ -105,10 +105,10 @@ Run the commands in [testing](docs/TESTING.md). No physical camera, model/runtim
 
 Artwork remains session-local and exports contain artwork only. No automatic recording, analytics or video upload is implemented. Browser capture requires an explicit model selection and Start camera; stop or switch modes to release capture. The optional local runtime is trusted executable code and is not distributed here.
 
-Neither supplied archive, original unlicensed source, external runtime/model, nor uncleared assets are included. The supplied source's redistribution rights remain unresolved; the repository has no license grant yet for the new implementation. See [source review](docs/SOURCE_REVIEW.md), [privacy](docs/PRIVACY.md) and [branding provenance](docs/BRANDING.md). Public availability is not a license grant.
+Neither supplied archive, original unlicensed source, external runtime/model, nor uncleared assets are included. The supplied source's redistribution rights remain unresolved; the independently created camera-free demo is licensed under the [MIT License (demo scope only)](pages/LICENSE). Other repository files are not covered by this grant. See [source review](docs/SOURCE_REVIEW.md), [privacy](docs/PRIVACY.md) and [branding provenance](docs/BRANDING.md). Public availability is not a license grant.
 
 ## Project governance
 
 [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Release process](docs/RELEASE_PROCESS.md)
 
-[Draft camera-free preview notes](docs/RELEASE_NOTES.md) · [Release scope and source archive gate](docs/RELEASE_SCOPE.md). The existing Pages demo remains live. Do not publish a full-repository GitHub release: its automatic source archives exceed the cleared demo scope, and rights are not established for that distribution. No release or license grant has been made.
+[Draft camera-free preview notes](docs/RELEASE_NOTES.md) · [Release scope and source archive gate](docs/RELEASE_SCOPE.md). The existing Pages demo remains live. Do not publish a full-repository GitHub release: its automatic source archives exceed the cleared demo scope, and rights are not established for that distribution. No GitHub release has been published. The scoped MIT grant does not clear automatic full-repository source archives.
