@@ -28,6 +28,8 @@
 - [Contribution guide](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)
 - [Automated workflows](WORKFLOWS.md)
+- [SEO and repository metadata](SEO.md)
+- [Dependabot review](DEPENDENCY_REVIEW.md)
 - [Changelog](../CHANGELOG.md)
 - [Release process](RELEASE_PROCESS.md)
 - [Roadmap](../ROADMAP.md)
