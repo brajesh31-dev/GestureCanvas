@@ -29,6 +29,7 @@
 - [Security policy](../SECURITY.md)
 - [Automated workflows](WORKFLOWS.md)
 - [SEO and repository metadata](SEO.md)
+- [Pages deployment](PAGES_DEPLOYMENT.md)
 - [Dependabot review](DEPENDENCY_REVIEW.md)
 - [Changelog](../CHANGELOG.md)
 - [Release process](RELEASE_PROCESS.md)
