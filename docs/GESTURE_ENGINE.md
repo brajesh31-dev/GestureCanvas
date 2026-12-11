@@ -14,6 +14,6 @@ The new heuristic engine operates on each visible temporary hand track. It uses 
 
 Pinch takes precedence. Default debounce is 90 ms for gesture activation. Drawing authorization requires both raw and stable pinch; release, invalid observations, absent tracks, or gaps exceeding 200 ms immediately cancel it. Returning hands must requalify. Cursor position is the smoothed index fingertip.
 
-The desktop preview displays raw and stable gesture labels. The drawing state is a control signal for the future canvas, not a functioning drawing surface yet. Gesture recognition is an approximate geometric heuristic affected by orientation, occlusion, landmark quality and smoothing delay. Synthetic fixtures verify state transitions, not live gesture accuracy.
+The desktop preview displays raw and stable gesture labels. The drawing state is consumed by the drawing controller when drawing mode is enabled; see DRAWING_STUDIO.md. Gesture recognition is an approximate geometric heuristic affected by orientation, occlusion, landmark quality and smoothing delay. Synthetic fixtures verify state transitions, not live gesture accuracy.
 
 See TRACKING_ENGINE.md for the underlying tracking assumptions.
