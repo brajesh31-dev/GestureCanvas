@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-Status: prepared, not verified live. GitHub Pages is the intended target for the camera-free studio only.
+Status: the camera-free demo is live. [Deployment 48806201581](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48806201581) passed build, deploy and live verification on `0fbada708362f2c078463bdaaa4ac2b14ffcef7b`. Later source commits require a new run for exact-SHA live verification. Preserve the existing live deployment.
 
 ## Artifact scope
 
@@ -24,7 +24,7 @@ The public template uses relative CSS, JavaScript and logo paths at the exact pr
 2. Under Build and deployment, select **GitHub Actions** as Source; do not choose Deploy from a branch. Keep the repository's existing public visibility and no custom domain.
 3. In Settings > Environments, use the github-pages environment; restrict deployment to main, with required reviewer approval if appropriate. Ensure GitHub Actions permits the official actions referenced in pages.yml. Do not grant broad write permissions to all workflows.
 4. In Actions, open **Publish camera-free Pages** (pages.yml), select main and Run workflow after CI, CodeQL, dependency audit and secret scan all succeed on the exact current main SHA. The workflow rejects missing, failed or unfinished required push runs. The build tests the staged artifact before uploading it; the deploy job has pages:write and id-token:write only; the verification job checks the live exact SHA.
-5. Approve the github-pages environment if configured. Inspect the complete workflow result, including the verify job. Planned URL: https://brajesh31-dev.github.io/GestureCanvas/. Do not advertise the homepage until the URL and live verification pass.
+5. Approve the github-pages environment if configured. Inspect the complete workflow result, including the verify job. Planned URL: https://brajesh31-dev.github.io/GestureCanvas/. The URL passed live verification on the deployed SHA above. Update the repository homepage when authorized; do not claim a later SHA is deployed without a successful rerun.
 
 Official GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
