@@ -23,6 +23,7 @@ jobs:
       - run: python -m compileall -q gesturecanvas tests scripts
       - run: python scripts/check_links.py
       - run: python scripts/check_seo.py
+      - run: python scripts/build_pages.py "$RUNNER_TEMP/pages-allowlist"
       - run: python scripts/check_scope.py
       - run: python -m unittest discover -s tests -v
 
@@ -54,3 +55,4 @@ jobs:
       - run: python -m pip install 'playwright>=1.65.3,<2'
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/check_web.py
+      - run: python scripts/check_pages.py
