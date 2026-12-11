@@ -33,6 +33,7 @@ class Canvas:
         self.done, self.redo_stack, self.active = [], [], []
         self.brush = Brush()
         self.revision = 0
+        self.render_epoch = 0
 
     def begin(self, point, brush):
         if self.active:
@@ -70,12 +71,14 @@ class Canvas:
         if self.done:
             self.redo_stack.append(self.done.pop())
             self.revision += 1
+            self.render_epoch += 1
 
     def redo(self):
         self.end()
         if self.redo_stack:
             self.done.append(self.redo_stack.pop())
             self.revision += 1
+            self.render_epoch += 1
 
     def clear(self):
         """Explicit permanent reset, including undo/redo history."""
@@ -83,6 +86,7 @@ class Canvas:
         self.redo_stack.clear()
         self.active.clear()
         self.revision += 1
+        self.render_epoch += 1
 
 
 class DrawingController:
