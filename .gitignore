@@ -18,3 +18,9 @@ recordings/
 *.mp4
 *.avi
 .DS_Store
+
+# Local optional web tracking runtime and browser test artifacts
+web/vendor/
+node_modules/
+playwright-report/
+test-results/
