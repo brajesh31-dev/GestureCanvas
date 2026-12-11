@@ -5,6 +5,6 @@ GestureCanvas uses a dark slate interface, teal interaction accents and a geomet
 - [Logomark](../assets/branding/logo.svg)
 - [README banner](../assets/branding/banner.svg)
 
-The artwork illustrates the product concept, not measured camera performance or an actual live session. Keep meaningful alt text when embedding it. Preserve the maintainer attribution to Brajesh Kumar and the existing rights boundaries. No third-party model, runtime or archive-derived material is included. Repository licensing remains to be resolved for the new implementation; this branding record is not a new license grant.
+The artwork illustrates the product concept, not measured camera performance or an actual live session. Keep meaningful alt text when embedding it. Preserve the maintainer attribution to Brajesh Kumar and the existing rights boundaries. No third-party model, runtime or archive-derived material is included. The cleared demo logo is covered by the [scoped MIT License](../pages/LICENSE) when distributed in the camera-free artifact; this branding record does not grant rights over other materials.
 
 The planned public Pages artifact should contain only cleared first-party browser files and explicitly approved branding. See [release process](RELEASE_PROCESS.md).
