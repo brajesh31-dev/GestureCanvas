@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m compileall -q gesturecanvas tests
+      - run: python -m compileall -q gesturecanvas tests scripts
+      - run: python scripts/check_links.py
       - run: python -m unittest discover -s tests -v
 
   raster-tests:
