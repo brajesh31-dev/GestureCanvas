@@ -13,10 +13,11 @@ def pixel(point: Point, width, height):
             round(max(0.0, min(1.0, point.y)) * (height - 1)))
 
 
-def render_tracking(frame, hands, metrics, *, backend=None):
+def render_tracking(frame, hands, metrics, *, gestures=(), backend=None):
     if backend is None:
         import cv2 as backend
     height, width = frame.shape[:2]
+    gesture_by_id = {g.track_id: g for g in gestures}
     for tracked in hands:
         hand = tracked.observation
         pts = [pixel(p, width, height) for p in hand.landmarks]
@@ -31,6 +32,13 @@ def render_tracking(frame, hands, metrics, *, backend=None):
         label = f"#{tracked.track_id} {hand.handedness} | straight {count}/5"
         if unknown:
             label += f" | unknown {unknown}"
+        gesture = gesture_by_id.get(tracked.track_id)
+        if gesture is not None:
+            label += f" | {gesture.stable.value}"
+            if gesture.raw != gesture.stable:
+                label += f" ({gesture.raw.value})"
+            if gesture.drawing:
+                backend.circle(frame, pts[8], 10, (0, 255, 255), 2, backend.LINE_AA)
         x, y = pts[0]
         backend.putText(frame, label, (min(x, max(0, width-280)), max(18, y-12)),
                         backend.FONT_HERSHEY_SIMPLEX, .5, color, 1, backend.LINE_AA)
