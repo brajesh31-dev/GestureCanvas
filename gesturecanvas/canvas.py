@@ -109,14 +109,17 @@ class DrawingController:
         self.brush = brush
 
     def update(self, gestures):
+        gestures = tuple(gestures)
         pinches = {g.track_id:g.cursor for g in gestures if g.drawing}
+        raw_pinch = any(g.drawing or getattr(g, 'raw', None) == 'Pinch' for g in gestures)
         if not self.enabled:
             return
         if not pinches:
             self.canvas.end()
             self.owner = None
-            self.wait_release = False
-            self.status = "Ready"
+            if not raw_pinch:
+                self.wait_release = False
+            self.status = "Release pinch to draw" if self.wait_release else "Ready"
             return
         if self.wait_release:
             return
