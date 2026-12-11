@@ -23,12 +23,13 @@ function render(){
   }
 }
 function sync(){
-  $("count").textContent = (strokes.length+(active?1:0))+" strokes";
+  const count=strokes.length+(active?1:0);
+  $("count").textContent = count+" strokes";
   $("undo").disabled = !strokes.length && !active;
   $("redo").disabled = !redo.length;
 }
 function end(){if(active){strokes.push(active);active=null;sync();}owner=null;}
-function releaseInput(){end();simulated=false;$("pinch").setAttribute("aria-pressed","false");pointerId=null;}
+function releaseInput(){end();simulated=false;$("pinch").setAttribute("aria-pressed","false");const id=pointerId;pointerId=null;if(id!==null&&canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}
 function begin(p,source){
   if(active || strokes.length>=MAX_STROKES){if(strokes.length>=MAX_STROKES)status("Canvas full. Undo or clear.");return false;}
   active={color:colors[color],size,erase,points:[p]};owner=source;redo=[];dot(active,p);sync();return true;
@@ -71,23 +72,25 @@ for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addE
 canvas.addEventListener("pointerleave",()=>{if(mode==="simulate"){releaseInput();cursor(null);status("Simulation released.");}});
 canvas.addEventListener("keydown",e=>{
   if(mode!=="pointer" || !$("confirm").hidden)return;
-  const delta=e.shiftKey?.05:.015;
+  if(e.key==="Escape"){e.preventDefault();releaseInput();status("Drawing ended.");return;}
+  const delta=e.shiftKey ? .05 : .015;
   const moves={ArrowLeft:[-delta,0],ArrowRight:[delta,0],ArrowUp:[0,-delta],ArrowDown:[0,delta]};
   if(e.key in moves){e.preventDefault();const [dx,dy]=moves[e.key];keyboard={x:Math.max(0,Math.min(1,keyboard.x+dx)),y:Math.max(0,Math.min(1,keyboard.y+dy))};cursor(keyboard);append(keyboard,"keyboard");}
-  else if(e.code==="Space"){e.preventDefault();if(e.repeat)return;if(owner==="keyboard"){end();status("Keyboard stroke ended.");}else{releaseInput();begin(keyboard,"keyboard");cursor(keyboard);status("Keyboard drawing active.");}}
+  else if(e.code==="Space"){e.preventDefault();if(e.repeat)return;if(owner==="keyboard"){end();status("Keyboard stroke ended.");}else{releaseInput();if(begin(keyboard,"keyboard")){cursor(keyboard);status("Keyboard drawing active.");}}}
 });
-canvas.addEventListener("blur",()=>{if(owner==="keyboard")end();});
+canvas.addEventListener("blur",()=>{if(owner==="keyboard"){end();status("Keyboard stroke ended.");}});
 $("pinch").onclick=()=>{if(mode!=="simulate" || !$("confirm").hidden)return;if(simulated){releaseInput();status("Simulated pinch released.");}else{simulated=true;$("pinch").setAttribute("aria-pressed","true");status("Simulated pinch active. Move over the canvas.");}};
 function updateBrush(){releaseInput();cameraArmed=false;$("erase").setAttribute("aria-pressed",String(erase));$("size-value").textContent=size+" px";for(const b of $("palette").children)b.setAttribute("aria-pressed",String(!erase&&b.dataset.color===color));}
 for(const name of Object.keys(colors)){
-  const b=document.createElement("button");b.type="button";b.dataset.color=name;b.setAttribute("aria-label",name+" brush");b.title=name;b.onclick=()=>{color=name;erase=false;updateBrush();};$("palette").append(b);
+  const b=document.createElement("button");b.type="button";b.dataset.color=name;b.setAttribute("aria-label",name+" brush");b.title=name;b.onclick=()=>{color=name;erase=false;updateBrush();status(name+" brush selected.");};$("palette").append(b);
 }
 $("size").oninput=()=>{size=Number($("size").value);updateBrush();};
-$("erase").onclick=()=>{erase=!erase;updateBrush();};
-$("undo").onclick=()=>{releaseInput();cameraArmed=false;if(strokes.length){redo.push(strokes.pop());render();sync();status("Undid stroke.");}};
-$("redo").onclick=()=>{releaseInput();cameraArmed=false;if(redo.length){strokes.push(redo.pop());render();sync();status("Restored stroke.");}};
-$("clear").onclick=()=>{releaseInput();cameraArmed=false;$("confirm").hidden=false;$("no-clear").focus();};
-$("no-clear").onclick=()=>{$("confirm").hidden=true;$("clear").focus();};
+$("erase").onclick=()=>{erase=!erase;updateBrush();status(erase?"Eraser selected.":"Brush selected.");};
+$("undo").onclick=()=>{releaseInput();cameraArmed=false;if(strokes.length){redo.push(strokes.pop());render();sync();status("Undid stroke.");if($("undo").disabled)$("redo").focus();}};
+$("redo").onclick=()=>{releaseInput();cameraArmed=false;if(redo.length){strokes.push(redo.pop());render();sync();status("Restored stroke.");if($("redo").disabled)$("undo").focus();}};
+$("clear").onclick=()=>{releaseInput();cameraArmed=false; $("confirm").hidden=false;status("Clear artwork? Confirm or cancel.");$("no-clear").focus();};
+$("no-clear").onclick=()=>{ $("confirm").hidden=true;$("clear").focus();status("Clear cancelled.");};
+$("confirm").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();$("no-clear").click();}});
 $("yes-clear").onclick=()=>{releaseInput();strokes=[];redo=[];render();sync();$("confirm").hidden=true;$("clear").focus();status("Artwork and history cleared.");};
 $("export").onclick=()=>{releaseInput();cameraArmed=false;canvas.toBlob(blob=>{if(!blob){status("PNG export failed.");return;}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="gesturecanvas-"+Date.now()+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);status("Artwork-only PNG exported.");},"image/png");};
 let cameraArmed=false;
@@ -108,10 +111,10 @@ $("start").onclick=async()=>{
   const file=$("model").files[0];if(!file){$("camera-state").textContent="Choose a local model file first.";return;}
   releaseInput();$("start").disabled=true;$("stop").disabled=false;
   try{
-    if(await session.start(file)){setMode("camera");$("video").hidden=false;}
+    if(await session.start(file)){setMode("camera");$("video").hidden=false;if(document.activeElement===document.body||document.activeElement===$("start"))$("stop").focus();}
   }catch(error){$("camera-state").textContent="Camera unavailable: "+error.message;stopCamera();}
 };
-$("stop").onclick=()=>{stopCamera();$("camera-state").textContent="Camera off";};
-window.addEventListener("pagehide",()=>{session.stop();releaseInput();});
+$("stop").onclick=()=>{stopCamera();$("camera-state").textContent="Camera off";$("start").focus();};
+window.addEventListener("pagehide",()=>{stopCamera();$("camera-state").textContent="Camera off";releaseInput();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopCamera();$("camera-state").textContent="Camera off";releaseInput();cursor(null);}});
 updateBrush();sync();
