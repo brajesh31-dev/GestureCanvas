@@ -22,6 +22,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m compileall -q gesturecanvas tests scripts
       - run: python scripts/check_links.py
+      - run: python scripts/check_scope.py
       - run: python -m unittest discover -s tests -v
 
   raster-tests:
