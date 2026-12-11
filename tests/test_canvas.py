@@ -94,3 +94,22 @@ class CanvasTests(unittest.TestCase):
             Brush(size=0)
         with self.assertRaises(ValueError):
             Brush(rgb=(256,0,0))
+
+    def test_pending_pinch_cannot_arm_on_enable(self):
+        self.d.set_enabled(True)
+        pending = g(drawing=False)
+        pending.raw = "Pinch"
+        self.d.update([pending])
+        self.d.update([g()])
+        self.assertFalse(self.c.active)
+        self.d.update([])
+        self.d.update([g()])
+        self.assertTrue(self.c.active)
+
+    def test_pending_second_hand_cannot_take_over(self):
+        self.d.update([g()])
+        pending = g(2,drawing=False)
+        pending.raw = "Pinch"
+        self.d.update([pending])
+        self.d.update([g(2)])
+        self.assertFalse(self.c.active)
