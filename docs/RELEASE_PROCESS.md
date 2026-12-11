@@ -10,8 +10,8 @@
 
 ## GitHub Pages
 
-Pages is the intended target for the camera-free static studio. Enable GitHub Actions as Pages source via repository settings when authorized. A future workflow should stage only cleared first-party HTML/CSS/JS and approved branding, exclude vendor/model/archive/test artifacts, and grant deployment permissions only to the deployment job. Do not claim live availability until the deployed URL is verified. Actual camera inference is not a requirement of the public static demo.
+Pages is the intended target for the camera-free static studio. Enable GitHub Actions as Pages source via repository settings when authorized. The manual Pages workflow stages only the explicit static allowlist, excludes camera adapters and vendor/model/archive/test artifacts, gates deployment on successful exact-SHA push checks, and grants deployment permissions only to the deployment job. Follow [Pages deployment](PAGES_DEPLOYMENT.md) for admin steps and live browser verification. Do not claim live availability until the deployed URL is verified. Actual camera inference is not a requirement of the public static demo.
 
 ## Publishing
 
-After explicit authorization and all required gates, select a version, tag the verified SHA and create a GitHub release. Report actual CI links, scope, licensing, known limitations and deployment URL. Do not publish a release during the documentation, branding or security phases. Physical camera checks, other browser engines, real mobile devices, screen readers and native HighGUI scaling are not established by automated mocks. State any remaining scope limitations accurately.
+After explicit authorization and all required gates, select a version, tag the verified SHA and create a GitHub release. Report actual CI links, scope, licensing, known limitations and deployment URL. Do not publish a release before the final Phase 16 authorization and checks. Physical camera checks, other browser engines, real mobile devices, screen readers and native HighGUI scaling are not established by automated mocks. State any remaining scope limitations accurately.
