@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added scoped MIT License for the cleared camera-free Pages demo (copyright 2026 Brajesh Kumar), included in the staged artifact and checked by browser verification. Non-demo materials and supplied archives remain excluded.
+
 - Checkout v7 merged after all four PR checks passed; all five workflows updated without application source changes. Unverified runtime major updates remain deferred.
 - Repository homepage now points to the verified live camera-free Pages demo.
 
