@@ -41,7 +41,8 @@ def check_touch(page, context, art):
 def check(browser, width, height):
     context = browser.new_context(viewport={"width": width, "height": height}, accept_downloads=True, has_touch=True, reduced_motion="reduce")
     page = context.new_page()
-    errors, external = [], []
+    errors, external, runtime_requests = [], [], []
+    page.on("request", lambda req: runtime_requests.append(req.url) if "/vendor/" in req.url or req.url.endswith(".task") else None)
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda req: external.append(req.url) if not req.url.startswith(("http://127.0.0.1:", "blob:", "data:")) else None)
     page.add_init_script("""Object.defineProperty(navigator, 'mediaDevices', {value: {
@@ -92,6 +93,7 @@ def check(browser, width, height):
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Space")
     expect(page.locator("#count")).to_have_text("3 strokes")
+    expect(page.locator("#status")).to_have_text("Keyboard stroke ended.")
     page.locator("#clear").click()
     expect(page.locator("#no-clear")).to_be_focused()
     expect(page.locator("#status")).to_have_text("Clear artwork? Confirm or cancel.")
@@ -101,6 +103,13 @@ def check(browser, width, height):
     expect(page.locator("#count")).to_have_text("3 strokes")
     check_touch(page, context, art)
     expect(page.locator("#count")).to_have_text("4 strokes")
+    # A brush change announces selection and keeps a distinguishable pressed state.
+    page.locator('[data-color="black"]').click()
+    expect(page.locator("#status")).to_have_text("black brush selected.")
+    expect(page.locator('[data-color="black"]')).to_have_attribute("aria-pressed","true")
+    page.locator("#erase").click()
+    expect(page.locator("#status")).to_have_text("Eraser selected.")
+    expect(page.locator("#erase")).to_have_attribute("aria-pressed","true")
     assert page.locator("#status").get_attribute("role") == "status"
     assert page.locator("#status").get_attribute("aria-live") == "polite"
     with page.expect_download() as download:
@@ -112,9 +121,12 @@ def check(browser, width, height):
         assert data.startswith(b"\x89PNG\r\n\x1a\n")
         assert int.from_bytes(data[16:20],"big")==960 and int.from_bytes(data[20:24],"big")==600
         assert data[25]==6  # RGBA PNG, not a screenshot
+    expect(page.locator("#status")).to_have_text("Artwork-only PNG exported.")
     page.locator("#clear").click()
     page.locator("#yes-clear").click()
     expect(page.locator("#count")).to_have_text("0 strokes")
+    expect(page.locator("#clear")).to_be_focused()
+    expect(page.locator("#status")).to_have_text("Artwork and history cleared.")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.evaluate("window.cameraCalls || 0") == 0
     result=page.evaluate("async () => { const {checkCamera}=await import('/scripts/camera_mock.mjs'); return await checkCamera(); }")
@@ -122,6 +134,7 @@ def check(browser, width, height):
     print("PASS mock camera lifecycle: "+", ".join(result))
     assert not errors, errors
     assert not external, external
+    assert not runtime_requests, runtime_requests
     context.close()
     print(f"PASS Chromium {width}x{height}: pointer, touch, simulation, keyboard, focus, status, reduced motion, history, PNG, camera off, no external requests")
 
