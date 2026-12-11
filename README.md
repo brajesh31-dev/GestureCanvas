@@ -20,7 +20,7 @@ Maintained by **Brajesh Kumar**. GestureCanvas is a new computer vision implemen
 | Camera tracking | Two-hand adapter; mock verified | Optional one-hand adapter; mock verified |
 | Live camera accuracy and hardware compatibility | Unverified | Unverified |
 
-The application is under active development, not a published release. There is no verified public deployment yet. The intended hosting target is GitHub Pages for the static camera-free studio, without camera controls, models or runtime binaries. See [Pages deployment](docs/PAGES_DEPLOYMENT.md) and [SEO metadata](docs/SEO.md).
+The application is under active development, not a published release. The [live camera-free studio](https://brajesh31-dev.github.io/GestureCanvas/) was verified on commit `0fbada708362f2c078463bdaaa4ac2b14ffcef7b` in [Pages run 48806201581](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48806201581). The deployed demo excludes camera controls, models and runtime binaries. This historical deployment does not establish live verification of later commits. See [Pages deployment](docs/PAGES_DEPLOYMENT.md) and [SEO metadata](docs/SEO.md).
 
 ## Quick start — no camera required
 
@@ -97,7 +97,7 @@ Phase 10 passed all four jobs on [run 48791109932](https://github.com/brajesh31-
 - Headless OpenCV: raster output, export, dashboard, incremental pixel equivalence and synthetic benchmark.
 - Chromium at 1440×900 and 390×844: mouse, emulated touch, keyboard, simulated pinch, focus, status, reduced motion, history, PNG export and mock camera lifecycle.
 - Local documentation links: path validation, not a live external-link crawl.
-- Pages: a separate camera-free artifact and project-subpath browser checks are configured; live availability must be verified after enabling and dispatching Pages.
+- Pages: the seven-file camera-free artifact passed local and live project-subpath desktop/mobile Chromium checks on the deployed SHA. Re-run Pages for exact-SHA verification of a later candidate.
 
 Run the commands in [testing](docs/TESTING.md). No physical camera, model/runtime downloads, actual mobile hardware, screen reader, other browser engines or real-world tracking accuracy were established by the automated suite.
 
@@ -111,4 +111,4 @@ Neither supplied archive, original unlicensed source, external runtime/model, no
 
 [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Release process](docs/RELEASE_PROCESS.md)
 
-The next release requires verified checks, resolved licensing and relevant security findings, an approved static artifact and explicit publication authorization.
+[Draft camera-free preview notes](docs/RELEASE_NOTES.md) · [Release scope and source archive gate](docs/RELEASE_SCOPE.md). The existing Pages demo remains live. Do not publish a full-repository GitHub release: its automatic source archives exceed the cleared demo scope, and rights are not established for that distribution. No release or license grant has been made.
