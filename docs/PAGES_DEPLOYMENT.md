@@ -4,7 +4,7 @@ Status: the camera-free demo is live. [Deployment 48806201581](https://github.co
 
 ## Artifact scope
 
-The build command `python scripts/build_pages.py /path/to/fresh/output` constructs exactly seven files:
+The build command `python scripts/build_pages.py /path/to/fresh/output` constructs exactly eight files:
 
 - index.html (camera-free public template with SEO metadata)
 - studio.css (shared local styles)
@@ -13,6 +13,7 @@ The build command `python scripts/build_pages.py /path/to/fresh/output` construc
 - robots.txt (project artifact, not host-root crawler policy)
 - sitemap.xml (canonical project URL)
 - build-info.json (exact source commit and camera-free scope)
+- LICENSE (scoped MIT notice copied from [pages/LICENSE](../pages/LICENSE))
 
 The output directory must not exist. The builder explicitly copies only permitted files and rejects changes to the local JavaScript exclusion boundary. It does not copy the repository root, docs, Python files, archives, recordings, vendor directory, models, credentials or test scripts. It does not fetch camera runtime or model files.
 
@@ -37,6 +38,6 @@ python scripts/check_pages.py
 python scripts/check_pages.py --live --expected-sha FULL_DEPLOYED_COMMIT_SHA
 ```
 
-The first check builds and serves an isolated artifact under /GestureCanvas/ on loopback. The second checks the fixed production URL and requires an exact SHA. Both verify desktop/mobile Chromium, pointer, emulated touch, keyboard, simulated pinch, undo/redo, clear, transparent PNG header/dimensions, asset loading, no horizontal overflow, no unexpected outbound requests, zero camera calls, and no camera controls. Camera access is replaced with rejecting mocks, and no runtime/model is downloaded. Local staging success is not proof of a live deployment. If the deployed SHA is stale, allow Pages propagation and rerun verification; do not change the homepage or claim success prematurely.
+The first check builds and serves an isolated artifact under /GestureCanvas/ on loopback. The second checks the fixed production URL and requires an exact SHA. Both verify the exact license notice and desktop/mobile Chromium, pointer, emulated touch, keyboard, simulated pinch, undo/redo, clear, transparent PNG header/dimensions, asset loading, no horizontal overflow, no unexpected outbound requests, zero camera calls, and no camera controls. Camera access is replaced with rejecting mocks, and no runtime/model is downloaded. Local staging success is not proof of a live deployment. If the deployed SHA is stale, allow Pages propagation and rerun verification; do not change the homepage or claim success prematurely.
 
 No release is created by this workflow. See [release process](RELEASE_PROCESS.md), [SEO](SEO.md), [workflow security](WORKFLOWS.md) and [dependency review](DEPENDENCY_REVIEW.md).
