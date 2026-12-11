@@ -9,7 +9,7 @@ from check_seo import check
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = {
     "index.html", "studio.css", "studio.js", "assets/logo.svg",
-    "robots.txt", "sitemap.xml", ".nojekyll", "build-info.json",
+    "robots.txt", "sitemap.xml", "build-info.json",
 }
 COPY = {
     "pages/index.html": "index.html",
@@ -58,7 +58,6 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source(original), target)
     (output / "studio.js").write_text(public_script(), encoding="utf-8")
-    (output / ".nojekyll").touch()
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (output / "build-info.json").write_text(json.dumps({"commit":sha,"scope":"camera-free"},indent=2)+"\n")
     actual = {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}
