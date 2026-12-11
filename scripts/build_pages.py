@@ -9,9 +9,10 @@ from check_seo import check
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = {
     "index.html", "studio.css", "studio.js", "assets/logo.svg",
-    "robots.txt", "sitemap.xml", "build-info.json",
+    "robots.txt", "sitemap.xml", "build-info.json", "LICENSE",
 }
 COPY = {
+    "pages/LICENSE": "LICENSE",
     "pages/index.html": "index.html",
     "pages/robots.txt": "robots.txt",
     "pages/sitemap.xml": "sitemap.xml",
