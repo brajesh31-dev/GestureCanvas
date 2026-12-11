@@ -115,6 +115,8 @@ class DrawingController:
         if not self.enabled:
             return
         if not pinches:
+            if self.owner is not None and raw_pinch:
+                self.wait_release = True
             self.canvas.end()
             self.owner = None
             if not raw_pinch:
