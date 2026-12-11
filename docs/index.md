@@ -33,5 +33,7 @@
 - [Dependabot review](DEPENDENCY_REVIEW.md)
 - [Changelog](../CHANGELOG.md)
 - [Release process](RELEASE_PROCESS.md)
+- [Draft preview release notes](RELEASE_NOTES.md)
+- [Release scope and automatic archives](RELEASE_SCOPE.md)
 - [Roadmap](../ROADMAP.md)
 - [Project README](../README.md)
