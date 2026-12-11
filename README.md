@@ -6,7 +6,11 @@ Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-fi
 
 ## Development status
 
-Early development: repository foundation and geometry utilities are being implemented. Camera integration, drawing tools, browser showcase and deployment are not yet verified.
+The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. Actual webcam/model inference, drawing tools, browser showcase and deployment remain unverified.
+
+## Local model setup
+
+See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. The desktop interface is still under development.
 
 ## Privacy
 
