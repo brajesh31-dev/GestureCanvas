@@ -20,7 +20,7 @@ Maintained by **Brajesh Kumar**. GestureCanvas is a new computer vision implemen
 | Camera tracking | Two-hand adapter; mock verified | Optional one-hand adapter; mock verified |
 | Live camera accuracy and hardware compatibility | Unverified | Unverified |
 
-The application is under active development, not a published release. There is no verified public deployment yet. The intended hosting target is GitHub Pages for the static camera-free studio, without bundling camera models or runtime binaries.
+The application is under active development, not a published release. There is no verified public deployment yet. The intended hosting target is GitHub Pages for the static camera-free studio, without camera controls, models or runtime binaries. See [Pages deployment](docs/PAGES_DEPLOYMENT.md) and [SEO metadata](docs/SEO.md).
 
 ## Quick start — no camera required
 
@@ -97,6 +97,7 @@ Phase 10 passed all four jobs on [run 48791109932](https://github.com/brajesh31-
 - Headless OpenCV: raster output, export, dashboard, incremental pixel equivalence and synthetic benchmark.
 - Chromium at 1440×900 and 390×844: mouse, emulated touch, keyboard, simulated pinch, focus, status, reduced motion, history, PNG export and mock camera lifecycle.
 - Local documentation links: path validation, not a live external-link crawl.
+- Pages: a separate camera-free artifact and project-subpath browser checks are configured; live availability must be verified after enabling and dispatching Pages.
 
 Run the commands in [testing](docs/TESTING.md). No physical camera, model/runtime downloads, actual mobile hardware, screen reader, other browser engines or real-world tracking accuracy were established by the automated suite.
 
