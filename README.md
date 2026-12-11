@@ -6,11 +6,11 @@ Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-fi
 
 ## Development status
 
-The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. Actual webcam/model inference, drawing tools, browser showcase and deployment remain unverified.
+The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. Actual webcam/model inference, drawing tools, browser showcase and deployment remain unverified.
 
 ## Local model setup
 
-See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. The desktop interface is still under development.
+See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. Launch the tracking preview explicitly with `python -m gesturecanvas --camera 0 --model models/hand_landmarker.task`. Press Q or Escape to exit, or R to reset tracking. See [TRACKING_ENGINE.md](docs/TRACKING_ENGINE.md) for configuration and limitations. Drawing controls remain under development.
 
 ## Privacy
 
