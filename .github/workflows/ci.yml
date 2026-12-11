@@ -22,3 +22,17 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m compileall -q gesturecanvas tests
       - run: python -m unittest discover -s tests -v
+
+  raster-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.26,<3' 'opencv-python-headless>=4.10,<5'
+      - run: python -c 'import cv2, numpy; print(cv2.__version__, numpy.__version__)'
+      - run: python -m unittest discover -s tests -p test_raster.py -v
