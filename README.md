@@ -6,15 +6,19 @@ Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-fi
 
 ## Development status
 
-The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. Actual webcam/model inference, drawing tools, browser showcase and deployment remain unverified.
+The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio now includes continuous strokes, palette, eraser, undo/redo and transparent PNG export. Actual webcam/model inference, live drawing usability, browser showcase and deployment remain unverified.
 
 ## Local model setup
 
-See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. Launch the tracking preview explicitly with `python -m gesturecanvas --camera 0 --model models/hand_landmarker.task`. Press Q or Escape to exit, or R to reset tracking. See [TRACKING_ENGINE.md](docs/TRACKING_ENGINE.md) for configuration and limitations. Drawing controls remain under development.
+See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. Launch the tracking preview explicitly with `python -m gesturecanvas --camera 0 --model models/hand_landmarker.task`. Press Q or Escape to exit, or R to reset tracking. See [TRACKING_ENGINE.md](docs/TRACKING_ENGINE.md) for configuration and limitations. Press D to enable drawing, then release and pinch to begin a stroke.
 
 ## Gesture recognition
 
-The desktop preview includes heuristic pinch, fist, open palm, pointing and victory recognition, with independent per-hand state, hysteresis and configurable debounce. A highlighted fingertip indicates debounced pinch activation, not yet a drawing surface. See [GESTURE_ENGINE.md](docs/GESTURE_ENGINE.md) for rules and limitations.
+The desktop preview includes heuristic pinch, fist, open palm, pointing and victory recognition, with independent per-hand state, hysteresis and configurable debounce. A highlighted fingertip indicates debounced pinch activation. Drawing occurs only when drawing mode is enabled and armed. See [GESTURE_ENGINE.md](docs/GESTURE_ENGINE.md) for rules and limitations.
+
+## Drawing studio
+
+Use 1–7 for colors, E for eraser, +/- for size, Z/Y for undo/redo, C to permanently clear history and S for artwork-only PNG export. See [DRAWING_STUDIO.md](docs/DRAWING_STUDIO.md) for the full controls and limits.
 
 ## Privacy
 
