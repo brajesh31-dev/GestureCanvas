@@ -3,7 +3,7 @@
 ## Pre-release gates
 
 1. Confirm the candidate commit and scope. The new implementation and original cleared documentation/branding are the only intended public materials. Neither supplied archive, unlicensed source, optional runtime/model, recordings nor sensitive data may enter the repository or Pages artifact.
-2. Confirm valid licensing for distributable new code and assets. Maintainer attribution remains Brajesh Kumar. At Phase 10 no repository license was present; resolve applicable terms before release. Do not infer permission for the supplied source or external assets.
+2. Confirm valid licensing for distributable new code and assets. Maintainer attribution remains Brajesh Kumar. The [scoped MIT License](../pages/LICENSE) covers the cleared camera-free demo only; resolve applicable terms for other materials before any broader release. Do not infer permission for the supplied source or external assets.
 3. Verify Python unit, headless raster, synthetic benchmark, Chromium desktop/mobile, mock camera lifecycle and internal documentation links on the exact candidate.
 4. Run dependency advisory audit, code analysis and secret scanning; review actual findings and native repository alerts where accessible. Resolve confirmed issues and re-run on the final SHA. Review PRs, including dependency updates, before closing or merging. Preserve unmerged unique work.
 5. Update the changelog, README, documentation, repository metadata and release notes with verified facts only.
