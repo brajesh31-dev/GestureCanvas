@@ -24,6 +24,7 @@
 - [Testing](TESTING.md)
 - [Privacy](PRIVACY.md)
 - [Source review](SOURCE_REVIEW.md)
+- [Branding provenance](BRANDING.md)
 - [Contribution guide](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)
 - [Changelog](../CHANGELOG.md)
