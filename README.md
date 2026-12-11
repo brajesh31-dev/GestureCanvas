@@ -6,7 +6,7 @@ Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-fi
 
 ## Development status
 
-The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio now includes continuous strokes, palette, eraser, undo/redo and transparent PNG export. Actual webcam/model inference, live drawing usability, browser showcase and deployment remain unverified.
+The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio includes continuous strokes, palette, eraser, undo/redo and transparent PNG export, with a graphical desktop dashboard and shared mouse/keyboard controls. Actual webcam/model inference, live drawing usability, browser showcase and deployment remain unverified.
 
 ## Local model setup
 
@@ -18,7 +18,11 @@ The desktop preview includes heuristic pinch, fist, open palm, pointing and vict
 
 ## Drawing studio
 
-Use 1–7 for colors, E for eraser, +/- for size, Z/Y for undo/redo, C to permanently clear history and S for artwork-only PNG export. See [DRAWING_STUDIO.md](docs/DRAWING_STUDIO.md) for the full controls and limits.
+Use 1–7 for colors, E for eraser, +/- for size, Z/Y for undo/redo, C then Enter to permanently clear history and S for artwork-only PNG export. See [DRAWING_STUDIO.md](docs/DRAWING_STUDIO.md) for the full controls and limits.
+
+## Desktop interface
+
+The dashboard includes a clickable toolbar, palette, brush sizing, tracking status, camera/artwork display modes (V) and landmark visibility (L). Artwork mode hides the camera background but does not stop local inference. See [DESKTOP_UI.md](docs/DESKTOP_UI.md).
 
 ## Privacy
 
