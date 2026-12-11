@@ -27,6 +27,7 @@
 - [Branding provenance](BRANDING.md)
 - [Contribution guide](../CONTRIBUTING.md)
 - [Security policy](../SECURITY.md)
+- [Automated workflows](WORKFLOWS.md)
 - [Changelog](../CHANGELOG.md)
 - [Release process](RELEASE_PROCESS.md)
 - [Roadmap](../ROADMAP.md)
