@@ -28,6 +28,10 @@ The dashboard includes a clickable toolbar, palette, brush sizing, tracking stat
 
 Serve the repository with `python -m http.server 8000` and open http://localhost:8000/web/. The browser studio supports pointer, keyboard and simulated pinch drawing without a camera. Optional one-hand camera inference requires a separately installed local MediaPipe runtime and model. See [WEB_STUDIO.md](docs/WEB_STUDIO.md).
 
+## Performance
+
+Desktop artwork rasterization now processes only new stroke segments during normal drawing, reuses the compositing mask on unchanged frames and rebuilds after history edits or resizing. Run `python scripts/benchmark_render.py` with OpenCV and NumPy installed. See [PERFORMANCE.md](docs/PERFORMANCE.md) for the benchmark scope and limitations.
+
 ## Privacy
 
 Camera processing is intended to remain local. No automatic recording or video upload is planned. Camera permission must be explicit, and model downloads must be separate from camera execution.
