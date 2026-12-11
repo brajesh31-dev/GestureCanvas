@@ -15,7 +15,7 @@ Drawing starts disabled. Press D, release all pinches, then hold a debounced pin
 | E | Toggle eraser |
 | + / = / - | Adjust brush size (1–64 pixels relative to 720p) |
 | Z / Y | Undo / redo completed stroke |
-| C | Permanently clear artwork and history |
+| C then Enter | Confirm permanent clear of artwork and history |
 | S | Save transparent PNG in exports/ (or --export-dir) |
 | R | Reset hand tracking |
 | Q / Escape | Quit |
@@ -26,4 +26,4 @@ Canvas stores normalized vector strokes and bounded undo/redo history (200 strok
 
 ## Limitations
 
-Clear is irreversible. Undo history is session-local. Reaching a stroke limit requires release; reaching the canvas limit requires undo or clear. Raster reconstruction occurs when the canvas changes; performance at large histories remains to be benchmarked. The keyboard preview is not the final desktop UI. No physical camera validation has yet been completed. Synthetic controller tests and headless OpenCV tests are separate from live usability testing.
+Clear is irreversible. Undo history is session-local. Reaching a stroke limit requires release; reaching the canvas limit requires undo or clear. Raster reconstruction occurs when the canvas changes; performance at large histories remains to be benchmarked. The graphical dashboard shares the keyboard actions and adds clickable controls; see [DESKTOP_UI.md](DESKTOP_UI.md). No physical camera validation has yet been completed. Synthetic controller tests and headless OpenCV tests are separate from live usability testing.
