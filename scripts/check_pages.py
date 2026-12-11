@@ -52,6 +52,9 @@ def verify(browser, url, sha, width, height):
     assert info == {"commit":sha,"scope":"camera-free"}, info
     for asset in ["studio.css","studio.js","assets/logo.svg","sitemap.xml","robots.txt"]:
         assert context.request.get(url+asset,max_redirects=0).ok, asset
+    license_response = context.request.get(url+"LICENSE",max_redirects=0)
+    assert license_response.ok
+    assert license_response.text() == (Path(__file__).resolve().parents[1] / "pages" / "LICENSE").read_text(encoding="utf-8")
     assert "CameraSession" not in context.request.get(url+"studio.js",max_redirects=0).text()
     art=page.locator("#art")
     art.scroll_into_view_if_needed()
