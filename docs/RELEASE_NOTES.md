@@ -24,7 +24,7 @@ Live Chromium checks at 1440×900 and 390×844 verified drawing modes, history, 
 
 ## Distribution
 
-No license has been added. Neither supplied archive nor its unlicensed original source, runtime/model assets, recordings or uncleared material may be distributed. The proposed preview is not a desktop release or an open-source license grant. Do not create a GitHub release on a full-repository commit: automatic source ZIP/tar archives would contain out-of-scope source and documentation, and their rights have not been cleared for this distribution. See [release scope](RELEASE_SCOPE.md). No downloadable attachment has been created or published.
+The cleared camera-free artifact carries the [scoped MIT License](../pages/LICENSE), copyright (c) 2026 Brajesh Kumar. Neither supplied archive nor its unlicensed original source, runtime/model assets, recordings or uncleared material may be distributed. The proposed preview is not a desktop release or a repository-wide license grant. Do not create a GitHub release on a full-repository commit: automatic source ZIP/tar archives would contain out-of-scope source and documentation, and their rights have not been cleared for this distribution. See [release scope](RELEASE_SCOPE.md). No downloadable attachment has been created or published.
 
 Before any future publication, record the exact final candidate SHA, all required checks and live Pages verification for that SHA; resolve distribution rights and obtain explicit publication authorization. A candidate with passing code checks is not automatically approved for release.
 
