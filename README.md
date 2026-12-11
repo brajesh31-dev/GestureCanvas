@@ -1,45 +1,113 @@
+![GestureCanvas — Motion becomes art. Original vector banner.](assets/branding/banner.svg)
+
 # GestureCanvas
 
-Real-time hand tracking, finger recognition and touchless drawing studio.
+**Local-first hand tracking, gesture recognition and creative drawing.**
 
-Maintained by Brajesh Kumar. GestureCanvas is a new implementation of a local-first computer vision workspace using Python, OpenCV and MediaPipe. The target functionality includes two-hand landmark tracking, finger extension detection and gesture-controlled drawing.
+Maintained by **Brajesh Kumar**. GestureCanvas is a new computer vision implementation with a Python desktop studio and a static browser drawing workspace. The browser works without a camera; the desktop camera path and optional browser tracking adapter are experimental and require separately obtained, authorized local assets.
 
-## Development status
+[Documentation](docs/index.md) · [Quick start](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Security](SECURITY.md) · [GitHub Actions](https://github.com/brajesh31-dev/GestureCanvas/actions)
 
-The repository now includes dependency-free geometry utilities, explicit camera lifecycle management, a monotonic frame clock and a local MediaPipe VIDEO-mode adapter. Mock-based lifecycle and adapter tests are configured in CI. The local desktop preview now includes two-hand association, exponential smoothing, landmark overlays and rolling diagnostics. The drawing studio includes continuous strokes, palette, eraser, undo/redo and transparent PNG export, with a graphical desktop dashboard and shared mouse/keyboard controls. Actual webcam/model inference, live drawing usability, browser inference and deployment remain unverified.
+## What you can use
 
-## Local model setup
+| Capability | Desktop | Browser |
+|---|---|---|
+| Local drawing and seven-color palette | Implemented | Implemented |
+| Brush sizing, transparent eraser, undo/redo | Implemented | Implemented |
+| Explicit artwork-only PNG export | Headless raster verified | Chromium verified |
+| Pointer, touch and keyboard drawing | Dashboard controls; gesture drawing | Chromium verified |
+| Simulated pinch | Not applicable | Chromium verified |
+| Camera tracking | Two-hand adapter; mock verified | Optional one-hand adapter; mock verified |
+| Live camera accuracy and hardware compatibility | Unverified | Unverified |
 
-See [MODEL_SETUP.md](docs/MODEL_SETUP.md) for the explicit local model path and setup requirements. No model is downloaded automatically. Launch the tracking preview explicitly with `python -m gesturecanvas --camera 0 --model models/hand_landmarker.task`. Press Q or Escape to exit, or R to reset tracking. See [TRACKING_ENGINE.md](docs/TRACKING_ENGINE.md) for configuration and limitations. Press D to enable drawing, then release and pinch to begin a stroke.
+The application is under active development, not a published release. There is no verified public deployment yet. The intended hosting target is GitHub Pages for the static camera-free studio, without bundling camera models or runtime binaries.
 
-## Gesture recognition
+## Quick start — no camera required
 
-The desktop preview includes heuristic pinch, fist, open palm, pointing and victory recognition, with independent per-hand state, hysteresis and configurable debounce. A highlighted fingertip indicates debounced pinch activation. Drawing occurs only when drawing mode is enabled and armed. See [GESTURE_ENGINE.md](docs/GESTURE_ENGINE.md) for rules and limitations.
+```sh
+git clone https://github.com/brajesh31-dev/GestureCanvas.git
+cd GestureCanvas
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-## Drawing studio
+Open http://localhost:8000/web/ in a browser. Drag to draw, or focus the canvas and use arrow keys and Space to start/end a stroke; Escape ends drawing. Simulation mode toggles a simulated pinch and draws as the pointer moves. Select colors, adjust the brush, erase, undo, redo and explicitly export a transparent PNG. Clearing requires confirmation.
 
-Use 1–7 for colors, E for eraser, +/- for size, Z/Y for undo/redo, C then Enter to permanently clear history and S for artwork-only PNG export. See [DRAWING_STUDIO.md](docs/DRAWING_STUDIO.md) for the full controls and limits.
+See [browser studio](docs/WEB_STUDIO.md) and [accessibility](docs/ACCESSIBILITY.md). No camera or MediaPipe dependency is required for this path.
 
-## Desktop interface
+## Optional desktop studio
 
-The dashboard includes a clickable toolbar, palette, brush sizing, tracking status, camera/artwork display modes (V) and landmark visibility (L). Artwork mode hides the camera background but does not stop local inference. See [DESKTOP_UI.md](docs/DESKTOP_UI.md).
+Use Python 3.11 or 3.12 in a fresh virtual environment. See [installation](docs/INSTALLATION.md) before installing requirements.
 
-## Browser studio
+```sh
+python -m pip install -r requirements.txt
+python -m pip check
+python -m gesturecanvas --help
+```
 
-Serve the repository with `python -m http.server 8000` and open http://localhost:8000/web/. The browser studio supports pointer, keyboard and simulated pinch drawing without a camera. Optional one-hand camera inference requires a separately installed local MediaPipe runtime and model. See [WEB_STUDIO.md](docs/WEB_STUDIO.md).
+If you have authorized local model assets and intend to use a webcam, see [model setup](docs/MODEL_SETUP.md), then explicitly launch:
 
-## Performance
+```sh
+python -m gesturecanvas --camera 0 --model models/hand_landmarker.task
+```
 
-Desktop artwork rasterization now processes only new stroke segments during normal drawing, reuses the compositing mask on unchanged frames and rebuilds after history edits or resizing. Run `python scripts/benchmark_render.py` with OpenCV and NumPy installed. See [PERFORMANCE.md](docs/PERFORMANCE.md) for the benchmark scope and limitations.
+The application does not download a model. Press D to enable drawing, release all pinches, and pinch to start a stroke. Q or Escape exits. V switches between camera and artwork backgrounds; it does not stop capture. L toggles landmarks.
 
-## Privacy
+| Control | Action |
+|---|---|
+| 1–7 | Select color |
+| E | Toggle eraser |
+| + / - | Adjust size |
+| Z / Y | Undo / redo |
+| C then Enter | Confirm permanent clear |
+| S | Export transparent artwork |
+| R | Reset tracking |
 
-Camera processing is intended to remain local. No automatic recording or video upload is planned. Camera permission must be explicit, and model downloads must be separate from camera execution.
+See [desktop dashboard](docs/DESKTOP_UI.md), [drawing studio](docs/DRAWING_STUDIO.md) and [CLI configuration](docs/CONFIGURATION.md).
 
-## Source and licensing
+## Engineering architecture
 
-The supplied archive contains an unlicensed Python script and dependency list. Its redistribution rights are unresolved; the original files are not included here. New implementation work is distinct from that source. See [source review](docs/SOURCE_REVIEW.md).
+```text
+Desktop: camera -> local detector -> stabilization -> gestures
+              -> drawing controller -> incremental raster -> dashboard
 
-## Roadmap
+Browser: pointer / touch / keyboard / simulation
+              -> bounded stroke history -> Canvas 2D -> PNG export
+         optional local camera -> pinch samples -> drawing controller
+```
 
-See [ROADMAP.md](ROADMAP.md) for planned features and verification gates.
+Geometry uses aspect-corrected normalized coordinates and heuristic digit straightness. Temporary hand IDs and smoothing support independent tracking; gesture classification uses pinch hysteresis and activation debounce. Drawing ownership prevents simultaneous hands from transferring an active stroke. The desktop rasterizer processes only new segments in ordinary drawing and rebuilds on history edits or resize.
+
+| Directory | Purpose |
+|---|---|
+| [gesturecanvas/](gesturecanvas/) | Python application and reusable modules |
+| [web/](web/) | Static browser studio |
+| [tests/](tests/) | Python regression tests |
+| [scripts/](scripts/) | Browser automation, mock camera tests, link checks and benchmark |
+| [docs/](docs/) | Technical guides and verification limits |
+| [assets/branding/](assets/branding/) | Original self-contained SVG branding |
+| [.github/workflows/](.github/workflows/) | Automated checks |
+
+See [API reference](docs/API_REFERENCE.md), [tracking](docs/TRACKING_ENGINE.md), [gesture engine](docs/GESTURE_ENGINE.md) and [performance](docs/PERFORMANCE.md).
+
+## Verification
+
+Phase 10 passed all four jobs on [run 48791109932](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48791109932). The documentation checkpoint also passed all four jobs on [run 48796098237](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48796098237). These are historical results; consult Actions for the latest commit.
+
+- Python 3.11 and 3.12: geometry, mock capture/detector, state, gesture and control regressions.
+- Headless OpenCV: raster output, export, dashboard, incremental pixel equivalence and synthetic benchmark.
+- Chromium at 1440×900 and 390×844: mouse, emulated touch, keyboard, simulated pinch, focus, status, reduced motion, history, PNG export and mock camera lifecycle.
+- Local documentation links: path validation, not a live external-link crawl.
+
+Run the commands in [testing](docs/TESTING.md). No physical camera, model/runtime downloads, actual mobile hardware, screen reader, other browser engines or real-world tracking accuracy were established by the automated suite.
+
+## Privacy and source rights
+
+Artwork remains session-local and exports contain artwork only. No automatic recording, analytics or video upload is implemented. Browser capture requires an explicit model selection and Start camera; stop or switch modes to release capture. The optional local runtime is trusted executable code and is not distributed here.
+
+Neither supplied archive, original unlicensed source, external runtime/model, nor uncleared assets are included. The supplied source's redistribution rights remain unresolved; the repository has no license grant yet for the new implementation. See [source review](docs/SOURCE_REVIEW.md), [privacy](docs/PRIVACY.md) and [branding provenance](docs/BRANDING.md). Public availability is not a license grant.
+
+## Project governance
+
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contribution guide](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Release process](docs/RELEASE_PROCESS.md)
+
+The next release requires verified checks, resolved licensing and relevant security findings, an approved static artifact and explicit publication authorization.
