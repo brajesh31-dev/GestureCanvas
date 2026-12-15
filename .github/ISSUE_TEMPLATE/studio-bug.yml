@@ -1,0 +1,35 @@
+name: Studio bug
+description: Report a camera-free drawing or optional local studio problem
+title: "[Studio] "
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this occur?
+      options:
+        - Public camera-free Pages studio
+        - Local web studio without camera
+        - Optional local web camera adapter
+        - Optional desktop studio
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Python version, OS, and commit or demo URL
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result, and what actually happened
+      description: Describe the input mode and the smallest camera-free reproduction if possible. Give the status text and viewport for browser reports.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have not attached camera frames, model files, personal drawings, credentials or private logs.
+          required: true
