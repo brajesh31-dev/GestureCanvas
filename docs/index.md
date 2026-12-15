@@ -16,6 +16,7 @@
 - [Drawing studio](DRAWING_STUDIO.md)
 - [Desktop dashboard](DESKTOP_UI.md)
 - [Browser studio](WEB_STUDIO.md)
+- [Make and export a camera-free drawing](FIRST_DRAWING.md)
 
 ## Verification and governance
 
