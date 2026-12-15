@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-Status: the camera-free demo is live. [Deployment 48806201581](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48806201581) passed build, deploy and live verification on `0fbada708362f2c078463bdaaa4ac2b14ffcef7b`. Later source commits require a new run for exact-SHA live verification. Preserve the existing live deployment.
+Status: the camera-free demo is live. [Deployment 48823191815](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48823191815) passed build, deploy and live verification on `d1e0c05402f8876612d460fa89804f87804374d9`. A source-only maintenance pass does not replace that verified deployment. Preserve the existing live deployment.
 
 ## Artifact scope
 
@@ -38,6 +38,6 @@ python scripts/check_pages.py
 python scripts/check_pages.py --live --expected-sha FULL_DEPLOYED_COMMIT_SHA
 ```
 
-The first check builds and serves an isolated artifact under /GestureCanvas/ on loopback. The second checks the fixed production URL and requires an exact SHA. Both verify the exact license notice and desktop/mobile Chromium, pointer, emulated touch, keyboard, simulated pinch, undo/redo, clear, transparent PNG header/dimensions, asset loading, no horizontal overflow, no unexpected outbound requests, zero camera calls, and no camera controls. Camera access is replaced with rejecting mocks, and no runtime/model is downloaded. Local staging success is not proof of a live deployment. If the deployed SHA is stale, allow Pages propagation and rerun verification; do not change the homepage or claim success prematurely.
+The first check builds and serves an isolated artifact under /GestureCanvas/ on loopback. The second checks the fixed production URL and requires the deployed SHA to match the checked-out commit. Both compare all eight served files byte-for-byte with a fresh local build from that commit, including the scoped license notice, and exercise and desktop/mobile Chromium, pointer, emulated touch, keyboard, simulated pinch, undo/redo, cancelling clear with Escape and returned focus, clear, transparent PNG header/dimensions, asset loading, no horizontal overflow, no unexpected outbound requests, zero camera calls, and no camera controls. Camera access is replaced with rejecting mocks, and no runtime/model is downloaded. Local staging success is not proof of a live deployment. If the deployed SHA is stale, allow Pages propagation and rerun verification; do not change the homepage or claim success prematurely.
 
 No release is created by this workflow. See [release process](RELEASE_PROCESS.md), [SEO](SEO.md), [workflow security](WORKFLOWS.md) and [dependency review](DEPENDENCY_REVIEW.md).
