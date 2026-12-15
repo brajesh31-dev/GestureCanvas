@@ -6,7 +6,7 @@
 
 Maintained by **Brajesh Kumar**. GestureCanvas is a new computer vision implementation with a Python desktop studio and a static browser drawing workspace. The browser works without a camera; the desktop camera path and optional browser tracking adapter are experimental and require separately obtained, authorized local assets.
 
-[Documentation](docs/index.md) · [Quick start](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Security](SECURITY.md) · [GitHub Actions](https://github.com/brajesh31-dev/GestureCanvas/actions)
+[🎨 Live studio](https://brajesh31-dev.github.io/GestureCanvas/) · [✍️ First drawing](docs/FIRST_DRAWING.md) · [📚 Documentation](docs/index.md) · [Quick start](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Security](SECURITY.md) · [GitHub Actions](https://github.com/brajesh31-dev/GestureCanvas/actions)
 
 ## What you can use
 
@@ -20,7 +20,7 @@ Maintained by **Brajesh Kumar**. GestureCanvas is a new computer vision implemen
 | Camera tracking | Two-hand adapter; mock verified | Optional one-hand adapter; mock verified |
 | Live camera accuracy and hardware compatibility | Unverified | Unverified |
 
-The application is under active development, not a published release. The [live camera-free studio](https://brajesh31-dev.github.io/GestureCanvas/) was verified on commit `0fbada708362f2c078463bdaaa4ac2b14ffcef7b` in [Pages run 48806201581](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48806201581). The deployed demo excludes camera controls, models and runtime binaries. This historical deployment does not establish live verification of later commits. See [Pages deployment](docs/PAGES_DEPLOYMENT.md) and [SEO metadata](docs/SEO.md).
+The application is under active development, not a published release. The [live camera-free studio](https://brajesh31-dev.github.io/GestureCanvas/) was verified on commit `d1e0c05402f8876612d460fa89804f87804374d9` in [Pages run 48823191815](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48823191815). The deployed demo excludes camera controls, models and runtime binaries. This historical deployment does not establish live verification of later commits. See [Pages deployment](docs/PAGES_DEPLOYMENT.md) and [SEO metadata](docs/SEO.md).
 
 ## Quick start — no camera required
 
