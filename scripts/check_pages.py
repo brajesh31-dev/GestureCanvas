@@ -1,6 +1,5 @@
 """Test the exact static artifact under /GestureCanvas/ or the deployed URL."""
 import argparse
-import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +14,7 @@ from check_web import check_touch
 LIVE = "https://brajesh31-dev.github.io/GestureCanvas/"
 
 
-def verify(browser, url, sha, width, height):
+def verify(browser, url, sha, artifact, width, height):
     context = browser.new_context(viewport={"width":width,"height":height},has_touch=True,
                                   reduced_motion="reduce",accept_downloads=True)
     page = context.new_page()
@@ -50,12 +49,11 @@ def verify(browser, url, sha, width, height):
     assert metadata.ok
     info = metadata.json()
     assert info == {"commit":sha,"scope":"camera-free"}, info
-    for asset in ["studio.css","studio.js","assets/logo.svg","sitemap.xml","robots.txt"]:
-        assert context.request.get(url+asset,max_redirects=0).ok, asset
-    license_response = context.request.get(url+"LICENSE",max_redirects=0)
-    assert license_response.ok
-    assert license_response.text() == (Path(__file__).resolve().parents[1] / "pages" / "LICENSE").read_text(encoding="utf-8")
-    assert "CameraSession" not in context.request.get(url+"studio.js",max_redirects=0).text()
+    for asset in sorted(ALLOWLIST):
+        served = context.request.get(url+asset,max_redirects=0)
+        assert served.ok, asset
+        assert served.body() == (artifact / asset).read_bytes(), f"Served bytes differ: {asset}"
+    assert b"CameraSession" not in (artifact / "studio.js").read_bytes()
     art=page.locator("#art")
     art.scroll_into_view_if_needed()
     b=art.bounding_box()
@@ -96,6 +94,12 @@ def verify(browser, url, sha, width, height):
         assert int.from_bytes(data[20:24],"big")==600 and data[25]==6
     expect(page.locator("#status")).to_have_text("Artwork-only PNG exported.")
     page.locator("#clear").click()
+    expect(page.locator("#no-clear")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(page.locator("#confirm")).to_be_hidden()
+    expect(page.locator("#clear")).to_be_focused()
+    expect(page.locator("#count")).to_have_text("4 strokes")
+    page.locator("#clear").click()
     page.locator("#yes-clear").click()
     expect(page.locator("#count")).to_have_text("0 strokes")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -108,11 +112,11 @@ def verify(browser, url, sha, width, height):
     print(f"PASS Pages {width}x{height}: exact commit, subpath assets, pointer, touch, keyboard, simulation, history, RGBA export, no camera calls or unexpected requests")
 
 
-def checks(url,sha):
+def checks(url,sha,artifact):
     with sync_playwright() as p:
         browser=p.chromium.launch()
         for width,height in [(1440,900),(390,844)]:
-            verify(browser,url,sha,width,height)
+            verify(browser,url,sha,artifact,width,height)
         browser.close()
 
 
@@ -124,13 +128,19 @@ if __name__=="__main__":
     if args.live:
         if not args.expected_sha:
             parser.error("--live requires --expected-sha")
-        checks(LIVE,args.expected_sha)
+        with TemporaryDirectory() as tmp:
+            artifact=Path(tmp)/"expected"
+            sha=build(artifact)
+            if sha!=args.expected_sha:
+                parser.error("Check out the expected deployed commit before comparing artifact bytes")
+            checks(LIVE,sha,artifact)
     else:
         with TemporaryDirectory() as tmp:
-            sha=build(Path(tmp)/"GestureCanvas")
+            artifact=Path(tmp)/"GestureCanvas"
+            sha=build(artifact)
             server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=tmp))
             Thread(target=server.serve_forever,daemon=True).start()
             try:
-                checks(f"http://127.0.0.1:{server.server_port}/GestureCanvas/",sha)
+                checks(f"http://127.0.0.1:{server.server_port}/GestureCanvas/",sha,artifact)
             finally:
                 server.shutdown()
