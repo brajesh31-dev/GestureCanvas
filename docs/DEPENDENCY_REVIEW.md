@@ -22,3 +22,15 @@ The administrator reported no open native security alerts; this connector cannot
 ## Checkout upgrade resolution
 
 Dependabot rebased PR #1 to `9917d1236fd4397f709715669682dc164b742703`. All four workflows passed: [CI](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48812274594), [CodeQL](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48812274611), [dependency audit](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48812274804) and [secret scan](https://github.com/brajesh31-dev/GestureCanvas/actions/runs/48812274839). A comparison with main confirmed that each of the five affected workflow files differs only in the replacement of actions/checkout@v6 with actions/checkout@v7. The upgrade was merged using the verified head SHA at commit `8d9149567b6ec5fc49f45db57fed3a212d78c69a`. The merged branch has zero commits ahead of main and is safe for administrative cleanup; the connector does not expose branch deletion. The three unmerged runtime-update branches must remain intact. PRs #2 and #4 are formally deferred outside the camera-free release scope, not approved or silently merged. PR #3 remains closed. Final main requires fresh push checks and a Pages rerun for exact-SHA live verification.
+
+## Current camera-free maintenance review
+
+The deployment does not load any of these Python packages. The existing ranges remain unchanged. A successful dependency-candidate audit and browser job do not certify desktop GUI or actual model compatibility.
+
+| Candidate | Current disposition | Evidence needed before reconsidering |
+| --- | --- | --- |
+| MediaPipe [#2](https://github.com/brajesh31-dev/GestureCanvas/pull/2) | Deferred, not merged | Confirm the exact new Python Hand Landmarker Tasks API, model compatibility, supported Python/OS wheels and license scope; test against approved fixtures. |
+| NumPy [#3](https://github.com/brajesh31-dev/GestureCanvas/pull/3) | Closed, unmerged | Keep Python 3.11 support unless a deliberate compatibility change is approved. The existing range can already select compatible versions on each interpreter. |
+| OpenCV [#4](https://github.com/brajesh31-dev/GestureCanvas/pull/4) | Deferred, not merged | Test the GUI distribution and supported operating systems separately from the OpenCV 4.x headless raster CI. The camera-free browser build neither needs nor validates the GUI upgrade. |
+
+The open PRs are version proposals, not native vulnerability alerts. The current native Dependabot dashboard showed zero open alerts at this review. Preserve the unmerged branches and review findings; do not merge to make the open count look lower. Keep desktop changes outside the [approved camera-free publication scope](RELEASE_SCOPE.md).
