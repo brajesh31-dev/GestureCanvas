@@ -29,8 +29,8 @@ The deployment does not load any of these Python packages. The existing ranges r
 
 | Candidate | Current disposition | Evidence needed before reconsidering |
 | --- | --- | --- |
-| MediaPipe [#2](https://github.com/brajesh31-dev/GestureCanvas/pull/2) | Deferred, not merged | Confirm the exact new Python Hand Landmarker Tasks API, model compatibility, supported Python/OS wheels and license scope; test against approved fixtures. |
+| MediaPipe [#2](https://github.com/brajesh31-dev/GestureCanvas/pull/2) | Closed unmerged; the proposed major version was not validated | Confirm the exact new Python Hand Landmarker Tasks API, model compatibility, supported Python/OS wheels and license scope; test against approved fixtures. |
 | NumPy [#3](https://github.com/brajesh31-dev/GestureCanvas/pull/3) | Closed, unmerged | Keep Python 3.11 support unless a deliberate compatibility change is approved. The existing range can already select compatible versions on each interpreter. |
-| OpenCV [#4](https://github.com/brajesh31-dev/GestureCanvas/pull/4) | Deferred, not merged | Test the GUI distribution and supported operating systems separately from the OpenCV 4.x headless raster CI. The camera-free browser build neither needs nor validates the GUI upgrade. |
+| OpenCV [#4](https://github.com/brajesh31-dev/GestureCanvas/pull/4) | Closed unmerged; the proposed desktop upgrade is outside this pass | Test the GUI distribution and supported operating systems separately from the OpenCV 4.x headless raster CI. The camera-free browser build neither needs nor validates the GUI upgrade. |
 
-The open PRs are version proposals, not native vulnerability alerts. The current native Dependabot dashboard showed zero open alerts at this review. Preserve the unmerged branches and review findings; do not merge to make the open count look lower. Keep desktop changes outside the [approved camera-free publication scope](RELEASE_SCOPE.md).
+These were version proposals, not native vulnerability alerts. The native Dependabot dashboard showed zero open alerts at review. Closing the proposals did not change the runtime requirements. Their original commits remain linked in the closed pull requests and were backed up before branch cleanup. Main is the only active branch. Keep desktop changes outside the [approved camera-free publication scope](RELEASE_SCOPE.md).
