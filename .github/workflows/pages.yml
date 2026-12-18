@@ -55,7 +55,7 @@ jobs:
     steps:
       - name: Deploy approved artifact
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   verify:
     needs: deploy
     runs-on: ubuntu-latest
