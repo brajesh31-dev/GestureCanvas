@@ -39,7 +39,7 @@ jobs:
       - run: python scripts/check_pages.py
       - name: Build fresh allowlisted artifact
         run: python scripts/build_pages.py "$RUNNER_TEMP/gesturecanvas-pages"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/gesturecanvas-pages
   deploy:
